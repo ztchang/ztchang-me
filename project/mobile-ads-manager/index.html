@@ -283,46 +283,6 @@ body.is-frontend a[data-event="scrollToContent"],
     background: transparent !important;
 }
 
-#zt-scroll-nudge {
-    position: absolute;
-    left: 50%;
-    bottom: 2.4rem;
-    z-index: 6;
-    width: 36px;
-    height: 48px;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    transform: translate(-50%, 0);
-    color: #ffffff;
-    pointer-events: auto;
-    opacity: 1;
-    transition: opacity 0.45s ease;
-}
-#zt-scroll-nudge svg {
-    display: block;
-    width: 22px;
-    height: 28px;
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,.45));
-    transform-origin: 4px 2px;
-    animation: zt-nudge-bounce 1.7s cubic-bezier(.22,.68,.28,1) infinite;
-}
-@keyframes zt-nudge-bounce {
-    0%, 12% { transform: translateY(0); }
-    38% { transform: translateY(16px); }
-    52% { transform: translateY(12px); }
-    68%, 100% { transform: translateY(0); }
-}
-#zt-scroll-nudge.zt-nudge-hide {
-    opacity: 0 !important;
-    pointer-events: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-    #zt-scroll-nudge svg {
-        animation: none;
-    }
-}
 #content-7 #cover-7 .semplice-cover-inner,
 #content-7 #cover-7 .show-more {
     position: relative;
@@ -2452,43 +2412,12 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 		  }
 	}
 
-    function initScrollNudge() {
-	      if (document.getElementById('zt-scroll-nudge')) return;
-	      var cover = document.getElementById('cover-7') || document.querySelector('.semplice-cover');
-	      if (!cover) return;
-	      var btn = document.createElement('button');
-	      btn.id = 'zt-scroll-nudge';
-	      btn.type = 'button';
-	      btn.setAttribute('aria-label', 'Scroll');
-	      btn.innerHTML = '<svg viewBox="0 0 24 32" aria-hidden="true"><path fill="currentColor" d="M4.2 1.2l.2 24.2 5.4-5.6 3.6 8.8 3.3-1.4-3.7-8.6 7.2-.2z"/></svg>';
-	      cover.appendChild(btn);
-
-	      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	      function gone() {
-			      btn.classList.add('zt-nudge-hide');
-		  }
-	      function onScroll() {
-			      var y = window.scrollY || document.documentElement.scrollTop || 0;
-			      if (y > 20) gone();
-			      else btn.classList.remove('zt-nudge-hide');
-		  }
-	      btn.addEventListener('click', function () {
-			      var dest = document.querySelector('#content-7 .sections, #content-holder .sections');
-			      if (dest && dest.scrollIntoView) dest.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-			      else window.scrollTo({ top: cover.offsetHeight || window.innerHeight, behavior: reduce ? 'auto' : 'smooth' });
-			      gone();
-		  });
-	      window.addEventListener('scroll', onScroll, { passive: true });
-	      onScroll();
-	}
-
     function run() {
 	      animateHeroKeywords();
 	      circlePlayground();
 	      sealCursor();
 	      initHeroMorph();
 	      killScrollBadge();
-	      initScrollNudge();
 	}
 
     if (document.readyState === 'loading') {
