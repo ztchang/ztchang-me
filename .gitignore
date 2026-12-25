@@ -1,0 +1,6 @@
+wp-config.php
+.env
+*.sql
+*.sql.gz
+*.tar.gz
+.DS_Store
