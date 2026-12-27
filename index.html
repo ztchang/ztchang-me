@@ -507,7 +507,7 @@ body.is-frontend a[data-event="scrollToContent"],
 				</div>
 			
 				<div id="content_lzns5m7o9" class="column-content" data-module="text" >
-					<div class="is-content"><p>I design conversational interfaces and mobile messaging experiences,</p></div>
+					<div class="is-content"><p>I build design systems, conversational interfaces, and mobile messaging experiences,</p></div>
 				</div>
 			
 				<div id="content_nsrj9t5ia" class="column-content" data-module="text" >
@@ -1529,6 +1529,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 	      if (subMod) {
 			      var sub = subMod.querySelector('.is-content');
 			      if (sub) {
+					        sub.innerHTML = wrapPhrase(sub.innerHTML, 'design systems', 'kw-white');
 					        sub.innerHTML = wrapPhrase(sub.innerHTML, 'conversational', 'kw-white kw-circle');
 					        sub.innerHTML = wrapPhrase(sub.innerHTML, 'mobile messaging', 'kw-white');
 				  }
