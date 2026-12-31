@@ -83,6 +83,43 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	text-transform: none !important;
 }
 
+/* Visual design photos: gallery only, rounded, scroll scale-in */
+#content-108 .column:has([data-module="singleproject"]) .column-content[data-module="text"],
+#content-108 .column:has([data-module="singleproject"]) .column-content[data-module="button"],
+#content-108 .column:has([data-module="singleproject"]) .column-content[data-module="spacer"] {
+	display: none !important;
+}
+#content-108 .thumb,
+#content-108 .thumb-inner,
+#content-108 .sp-thumbnail {
+	border-radius: 1.5rem;
+}
+#content-108 .thumb,
+#content-108 .thumb-inner {
+	overflow: hidden;
+}
+#content-108 .sp-thumbnail {
+	display: block;
+	width: 100%;
+}
+#content-108 .zt-photo-enter {
+	opacity: 0;
+	transform: scale(1.5);
+	transform-origin: center center;
+	transition: opacity 0.18s ease, transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#content-108 .zt-photo-enter.is-in {
+	opacity: 1;
+	transform: scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+	#content-108 .zt-photo-enter {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
+
 			
 				@media screen and (min-width: 1170px) {
 					.container-fluid, .container, .admin-container {
@@ -575,7 +612,74 @@ body.is-frontend a[data-event="scrollToContent"],
 				</div>
 			
 					</div>
-				</div></div><div id="row_cac0ae51a" class="row"><div id="column_86656ff7a" class="column" data-xl-width="6" >
+				</div></div><div id="row_cac0ae51a" class="row"><div id="column_1a4d42aaa" class="column" data-xl-width="6" >
+					<div class="content-wrapper">
+						
+				<div id="content_d2e4b6587" class="column-content" data-module="text" >
+					<div class="is-content"><p style="font-size: 1.556rem; line-height: 1.778rem;" data-mce-style="font-size: 1.556rem; line-height: 1.778rem;" data-font-size-xl="2.222rem" data-line-height-xl="2.000rem" data-font-size-lg="2.000rem" data-line-height-lg="1.778rem" data-font-size-md="1.556rem" data-line-height-md="1.778rem" data-font-size-sm="1.556rem" data-line-height-sm="1.778rem" data-font-size-xs="1.556rem" data-line-height-xs="1.778rem"><span style="color: rgb(255, 255, 255);" data-mce-style="color: rgb(255, 255, 255);" class="font_hn26m1ha3">S4A Customer Portal</span></p></div>
+				</div>
+			
+				<div id="content_12729b7fc" class="column-content" data-module="text" >
+					<div class="is-content"><p style="line-height: 2.222rem;" data-mce-style="line-height: 2.222rem;" data-line-height-xl="2.222rem"><span style="color: rgb(255, 255, 255);" data-mce-style="color: rgb(255, 255, 255);" class="font_btz7xldbo">UX/UI, Visual Design</span></p></div>
+				</div>
+			
+				<div id="content_8c8dcc6d9" class="column-content" data-module="singleproject" >
+					<a href="../project/s4a-customer-portal/">
+					<div id="project-103" class="is-content thumb">
+						<div class="thumb-inner">
+								
+			<div class="thumb-hover">
+				
+				<div class="thumb-hover-meta top-left hide-both fade">
+					<p>
+						<span class="title" data-font="regular">S4A Customer Portal</span><br />
+						<span class="category" data-font="regular">Project type</span>
+					</p>			
+				</div>
+			</div>
+		
+								<img class="sp-thumbnail" src="../wp-content/uploads/2023/01/S4A-2.png" width="1120" height="898" alt="S4A Customer Portal">
+						</div>
+					</div>
+				</a>
+				</div>
+			
+				<div id="content_c264c14fc" class="column-content" data-module="spacer" >
+					
+				<div class="spacer-container">
+					<div class="is-content">
+						<div class="spacer"><!-- horizontal spacer --></div>
+					</div>
+				</div>
+			
+				</div>
+			
+				<div id="content_c14443560" class="column-content" data-module="text" >
+					<div class="is-content"><p style="line-height: 1.222rem; font-size: 0.889rem;" data-mce-style="line-height: 1.222rem; font-size: 0.889rem;" data-line-height-xl="1.556rem" data-font-size-md="0.889rem" data-line-height-md="1.222rem" data-line-height-sm="1.222rem" data-font-size-sm="0.889rem" data-font-size-xs="0.889rem" data-line-height-xs="1.222rem"><span style="color: rgb(255, 255, 255);" data-mce-style="color: rgb(255, 255, 255);" class="font_btz7xldbo">Solar4America is a solar &amp; roofing company. The Customer Portal is a system tool designed for users to track project timeline post-buy.</span></p></div>
+				</div>
+			
+				<div id="content_96db9f1f0" class="column-content" data-module="spacer" >
+					
+				<div class="spacer-container">
+					<div class="is-content">
+						<div class="spacer"><!-- horizontal spacer --></div>
+					</div>
+				</div>
+			
+				</div>
+			
+				<div id="content_84296cb73" class="column-content" data-module="button" >
+					
+				<div class="ce-button" data-align="left">
+					<div class="is-content" data-width="auto">
+						<a  data-font="font_x0004a7l0" href="../project/s4a-customer-portal/" target="_self">View Case Study</a>
+					</div>
+				</div>
+			
+				</div>
+			
+					</div>
+				</div><div id="column_86656ff7a" class="column" data-xl-width="6" >
 					<div class="content-wrapper">
 						
 				<div id="content_8b03a988b" class="column-content" data-module="text" >
@@ -652,7 +756,21 @@ body.is-frontend a[data-event="scrollToContent"],
 				</div>
 			
 					</div>
-				</div><div id="column_c8bd68ab9" class="column" data-xl-width="6" >
+				</div></div><div id="row_e7d9a1b00" class="row"><div id="column_d7217e105" class="column" data-xl-width="12" >
+					<div class="content-wrapper">
+						
+				<div id="content_d2fa46e8c" class="column-content" data-module="spacer" >
+					
+				<div class="spacer-container">
+					<div class="is-content">
+						<div class="spacer"><!-- horizontal spacer --></div>
+					</div>
+				</div>
+			
+				</div>
+			
+					</div>
+				</div></div><div id="row_52378747e" class="row"><div id="column_c8bd68ab9" class="column" data-xl-width="6" >
 					<div class="content-wrapper">
 						
 				<div id="content_d9e3a4263" class="column-content" data-module="text" >
@@ -729,21 +847,7 @@ body.is-frontend a[data-event="scrollToContent"],
 				</div>
 			
 					</div>
-				</div></div><div id="row_e7d9a1b00" class="row"><div id="column_d7217e105" class="column" data-xl-width="12" >
-					<div class="content-wrapper">
-						
-				<div id="content_d2fa46e8c" class="column-content" data-module="spacer" >
-					
-				<div class="spacer-container">
-					<div class="is-content">
-						<div class="spacer"><!-- horizontal spacer --></div>
-					</div>
-				</div>
-			
-				</div>
-			
-					</div>
-				</div></div><div id="row_52378747e" class="row"><div id="column_e6f418b01" class="column" data-xl-width="6" >
+				</div><div id="column_e6f418b01" class="column" data-xl-width="6" >
 					<div class="content-wrapper">
 						
 				<div id="content_f3a0595eb" class="column-content" data-module="text" >
@@ -804,73 +908,6 @@ body.is-frontend a[data-event="scrollToContent"],
 				<div class="ce-button" data-align="left">
 					<div class="is-content" data-width="auto">
 						<a  data-font="font_x0004a7l0" href="../project/spotify-listening-party/" target="_self">View Case Study</a>
-					</div>
-				</div>
-			
-				</div>
-			
-					</div>
-				</div><div id="column_1a4d42aaa" class="column" data-xl-width="6" >
-					<div class="content-wrapper">
-						
-				<div id="content_d2e4b6587" class="column-content" data-module="text" >
-					<div class="is-content"><p style="font-size: 1.556rem; line-height: 1.778rem;" data-mce-style="font-size: 1.556rem; line-height: 1.778rem;" data-font-size-xl="2.222rem" data-line-height-xl="2.000rem" data-font-size-lg="2.000rem" data-line-height-lg="1.778rem" data-font-size-md="1.556rem" data-line-height-md="1.778rem" data-font-size-sm="1.556rem" data-line-height-sm="1.778rem" data-font-size-xs="1.556rem" data-line-height-xs="1.778rem"><span style="color: rgb(255, 255, 255);" data-mce-style="color: rgb(255, 255, 255);" class="font_hn26m1ha3">S4A Customer Portal</span></p></div>
-				</div>
-			
-				<div id="content_12729b7fc" class="column-content" data-module="text" >
-					<div class="is-content"><p style="line-height: 2.222rem;" data-mce-style="line-height: 2.222rem;" data-line-height-xl="2.222rem"><span style="color: rgb(255, 255, 255);" data-mce-style="color: rgb(255, 255, 255);" class="font_btz7xldbo">UX/UI, Visual Design</span></p></div>
-				</div>
-			
-				<div id="content_8c8dcc6d9" class="column-content" data-module="singleproject" >
-					<a href="../project/s4a-customer-portal/">
-					<div id="project-103" class="is-content thumb">
-						<div class="thumb-inner">
-								
-			<div class="thumb-hover">
-				
-				<div class="thumb-hover-meta top-left hide-both fade">
-					<p>
-						<span class="title" data-font="regular">S4A Customer Portal</span><br />
-						<span class="category" data-font="regular">Project type</span>
-					</p>			
-				</div>
-			</div>
-		
-								<img class="sp-thumbnail" src="../wp-content/uploads/2023/01/S4A-2.png" width="1120" height="898" alt="S4A Customer Portal">
-						</div>
-					</div>
-				</a>
-				</div>
-			
-				<div id="content_c264c14fc" class="column-content" data-module="spacer" >
-					
-				<div class="spacer-container">
-					<div class="is-content">
-						<div class="spacer"><!-- horizontal spacer --></div>
-					</div>
-				</div>
-			
-				</div>
-			
-				<div id="content_c14443560" class="column-content" data-module="text" >
-					<div class="is-content"><p style="line-height: 1.222rem; font-size: 0.889rem;" data-mce-style="line-height: 1.222rem; font-size: 0.889rem;" data-line-height-xl="1.556rem" data-font-size-md="0.889rem" data-line-height-md="1.222rem" data-line-height-sm="1.222rem" data-font-size-sm="0.889rem" data-font-size-xs="0.889rem" data-line-height-xs="1.222rem"><span style="color: rgb(255, 255, 255);" data-mce-style="color: rgb(255, 255, 255);" class="font_btz7xldbo">Solar4America is a solar &amp; roofing company. The Customer Portal is a system tool designed for users to track project timeline post-buy.</span></p></div>
-				</div>
-			
-				<div id="content_96db9f1f0" class="column-content" data-module="spacer" >
-					
-				<div class="spacer-container">
-					<div class="is-content">
-						<div class="spacer"><!-- horizontal spacer --></div>
-					</div>
-				</div>
-			
-				</div>
-			
-				<div id="content_84296cb73" class="column-content" data-module="button" >
-					
-				<div class="ce-button" data-align="left">
-					<div class="is-content" data-width="auto">
-						<a  data-font="font_x0004a7l0" href="../project/s4a-customer-portal/" target="_self">View Case Study</a>
 					</div>
 				</div>
 			
@@ -1430,12 +1467,43 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 		  }
 	}
 
+    function revealVisualPhotos() {
+	      var items = document.querySelectorAll('#content-108 .column-content[data-module="singleproject"]');
+	      if (!items.length || items[0].classList.contains('zt-photo-enter')) return;
+	      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	      for (var i = 0; i < items.length; i++) {
+			      items[i].classList.add('zt-photo-enter');
+			      items[i].style.transitionDelay = reduce ? '0s' : ((i % 2) * 0.08) + 's';
+			      if (reduce) items[i].classList.add('is-in');
+		  }
+	      if (reduce || !('IntersectionObserver' in window)) {
+			      for (var j = 0; j < items.length; j++) items[j].classList.add('is-in');
+			      return;
+		  }
+	      function revealReached() {
+			      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+			      for (var n = 0; n < items.length; n++) {
+					        if (items[n].classList.contains('is-in')) continue;
+					        var box = items[n].getBoundingClientRect();
+					        if (box.top < window.innerHeight * 0.98 && box.bottom > 0) items[n].classList.add('is-in');
+					        else if (atBottom && box.top < window.innerHeight) items[n].classList.add('is-in');
+				  }
+		  }
+	      var io = new IntersectionObserver(function () {
+			      revealReached();
+		  }, { threshold: 0.01, rootMargin: '0px 0px -4% 0px' });
+	      for (var n = 0; n < items.length; n++) io.observe(items[n]);
+	      window.addEventListener('scroll', revealReached, { passive: true });
+	      revealReached();
+	}
+
     function run() {
 	      animateHeroKeywords();
 	      circlePlayground();
 	      sealCursor();
 	      initHeroMorph();
 	      killScrollBadge();
+	      revealVisualPhotos();
 	}
 
     if (document.readyState === 'loading') {
