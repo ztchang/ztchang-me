@@ -171,7 +171,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			}
 		
 			/* Homepage keyword stagger */
-#content_9unxbtx42.kw-ready .kw,
 #content_lzns5m7o9.kw-ready .kw {
     display: inline-block;
     opacity: 0;
@@ -180,6 +179,27 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 }
 @keyframes zt-kw-in {
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* Homepage headline: word-by-word blur rise */
+#content_9unxbtx42 .is-content,
+#content_9unxbtx42 .is-content p,
+#content_9unxbtx42 .is-content p > span {
+    overflow: visible;
+}
+#content_9unxbtx42.kw-ready .zt-hero-word {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(18px);
+    transform: translate3d(0, 0.3em, 0);
+    animation: zt-hero-word-in 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(0.5s + var(--word, 0) * 105ms);
+    will-change: opacity, filter, transform;
+}
+@keyframes zt-hero-word-in {
+  0% { opacity: 0; filter: blur(18px); transform: translate3d(0, 0.3em, 0); }
+  45% { opacity: 0.75; }
+  100% { opacity: 1; filter: blur(0); transform: none; }
 }
 
 .kw-white {
@@ -195,9 +215,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #content_9unxbtx42.kw-ready .kw,
     #content_lzns5m7o9.kw-ready .kw {
 	      opacity: 1;
+	      transform: none;
+	      animation: none;
+  }
+    #content_9unxbtx42.kw-ready .zt-hero-word {
+	      opacity: 1;
+	      filter: none;
 	      transform: none;
 	      animation: none;
   }
@@ -457,19 +482,18 @@ body.is-frontend a[data-event="scrollToContent"],
     line-height: 1.12 !important;
 }
 
-/* Keyword stagger — only hide after JS wraps the phrases */
-#content_9unxbtx42.kw-ready .kw {
-    display: inline-block;
-    opacity: 0;
-    transform: translateY(0.35em);
-    animation: zt-kw-in 0.7s cubic-bezier(.22,1,.36,1) forwards;
-}
-@keyframes zt-kw-in {
-  to { opacity: 1; transform: translateY(0); }
+/* Headline words stay readable after the blur-in settles */
+#content_9unxbtx42.kw-ready .zt-hero-word.is-settled {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: none;
+    will-change: auto;
 }
 @media (prefers-reduced-motion: reduce) {
-    #content_9unxbtx42.kw-ready .kw {
+    #content_9unxbtx42.kw-ready .zt-hero-word {
 	      opacity: 1;
+	      filter: none;
 	      transform: none;
 	      animation: none;
   }
@@ -1544,6 +1568,41 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 	      return html.replace(phrase, '<span class="kw ' + cls + '">' + phrase + '</span>');
 	}
 
+    function splitHeroTitleWords(root) {
+	      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+	      var textNodes = [];
+	      while (walker.nextNode()) textNodes.push(walker.currentNode);
+	      var index = 0;
+	      var keywords = { visual: 1, and: 1, systems: 1, conversational: 1, ui: 1 };
+	      for (var n = 0; n < textNodes.length; n++) {
+			      var node = textNodes[n];
+			      var parts = node.textContent.split(/(\s+)/);
+			      var frag = document.createDocumentFragment();
+			      for (var p = 0; p < parts.length; p++) {
+					        var part = parts[p];
+					        if (!part) continue;
+					        if (!part.trim()) {
+							          frag.appendChild(document.createTextNode(part));
+							          continue;
+						  }
+					        var word = document.createElement('span');
+					        word.className = 'zt-hero-word';
+					        word.style.setProperty('--word', String(index++));
+					        word.textContent = part;
+					        var key = part.replace(/[^\w]/g, '').toLowerCase();
+					        if (keywords[key]) {
+							          word.classList.add('kw', 'kw-white');
+						  }
+					        word.addEventListener('animationend', function (ev) {
+							          if (ev.target !== ev.currentTarget) return;
+							          ev.currentTarget.classList.add('is-settled');
+						  });
+					        frag.appendChild(word);
+				  }
+			      node.parentNode.replaceChild(frag, node);
+		  }
+	}
+
     function animateHeroKeywords() {
 	      var titleMod = document.getElementById('content_9unxbtx42');
 	      var subMod = document.getElementById('content_lzns5m7o9');
@@ -1560,9 +1619,8 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 			      titleHtml = titleHtml.replace('UI designer', 'visual and systems designer');
 		  }
 	      titleHtml = titleHtml.replace('based in San Francisco.', 'focused on conversational UI.');
-	      titleHtml = wrapPhrase(titleHtml, 'visual and systems', 'kw-white');
-	      titleHtml = wrapPhrase(titleHtml, 'conversational UI.', 'kw-white');
 	      title.innerHTML = titleHtml;
+	      splitHeroTitleWords(title);
 
 	      if (subMod) {
 			      var sub = subMod.querySelector('.is-content');
@@ -1581,7 +1639,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 				  }
 		  }
 
-	      var kws = document.querySelectorAll('#content_9unxbtx42 .kw, #content_lzns5m7o9 .kw');
+	      var kws = document.querySelectorAll('#content_lzns5m7o9 .kw');
 	      for (var i = 0; i < kws.length; i++) {
 			      kws[i].style.animationDelay = (0.12 + i * 0.16) + 's';
 		  }
