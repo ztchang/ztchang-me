@@ -1,0 +1,175 @@
+/* Site footer: contact card with the header's gradient colors */
+#zt-footer {
+	--zt-gold: #eabd77;
+	--zt-coral: #dc6d69;
+	--zt-blue: #7a9bb8;
+	position: relative;
+	margin: 4rem 1.25rem 1.25rem;
+	padding: 3.25rem 3.25rem 1.25rem;
+	border-radius: 1.5rem;
+	overflow: hidden;
+	isolation: isolate;
+	color: #ffffff;
+	background-color: #111111;
+	background-image:
+		radial-gradient(60% 90% at 0% 60%, rgba(234, 189, 119, 0.95) 0%, rgba(210, 154, 78, 0.55) 30%, rgba(120, 78, 28, 0.18) 55%, rgba(17, 17, 17, 0) 75%),
+		radial-gradient(55% 85% at 50% 55%, rgba(220, 109, 105, 0.95) 0%, rgba(186, 82, 80, 0.6) 32%, rgba(112, 42, 44, 0.22) 58%, rgba(17, 17, 17, 0) 78%),
+		radial-gradient(55% 90% at 100% 50%, rgba(122, 155, 184, 0.95) 0%, rgba(90, 128, 168, 0.6) 34%, rgba(36, 58, 96, 0.25) 60%, rgba(17, 17, 17, 0) 80%);
+	font-family: "Trap-Regular", sans-serif;
+	text-align: left;
+}
+#zt-footer::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	opacity: 0.16;
+	mix-blend-mode: overlay;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#zt-footer *,
+#zt-footer *::before,
+#zt-footer *::after {
+	box-sizing: border-box;
+}
+#zt-footer .zt-footer-top {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 2.5rem;
+	align-items: start;
+}
+#zt-footer .zt-footer-heading {
+	margin: 0;
+	padding: 0;
+	font-family: "Trap-Medium", sans-serif;
+	font-weight: 400;
+	font-size: clamp(2.5rem, 4.6vw, 4rem);
+	line-height: 1;
+	letter-spacing: -0.03em;
+	color: #ffffff;
+	text-transform: none;
+}
+#zt-footer .zt-footer-main {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 2rem 3rem;
+	align-items: start;
+}
+#zt-footer p {
+	margin: 0;
+	padding: 0;
+	color: #ffffff;
+	font-family: "Trap-Regular", sans-serif;
+	font-size: 0.95rem;
+	line-height: 1.5;
+	text-align: left;
+}
+#zt-footer .zt-footer-pitch {
+	max-width: 34rem;
+	text-shadow: 0 1px 12px rgba(17, 17, 17, 0.25);
+}
+#zt-footer .zt-footer-email {
+	margin-top: 1.75rem;
+}
+#zt-footer a {
+	color: #ffffff;
+	text-decoration: none;
+	transition: color 0.16s ease;
+}
+#zt-footer a:hover,
+#zt-footer a:focus-visible {
+	color: var(--zt-gold);
+}
+#zt-footer .zt-footer-connect-label {
+	font-family: "Trap-Medium", sans-serif;
+	margin-bottom: 0.6rem;
+}
+#zt-footer .zt-footer-icons {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	gap: 0.35rem;
+}
+#zt-footer .zt-footer-icons li {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+#zt-footer .zt-footer-icons a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 50%;
+	transition: background-color 0.16s ease;
+}
+#zt-footer .zt-footer-icons a:hover,
+#zt-footer .zt-footer-icons a:focus-visible {
+	background-color: rgba(255, 255, 255, 0.14);
+}
+#zt-footer .zt-footer-icons svg {
+	display: block;
+	height: 1.15rem;
+	width: auto;
+}
+#zt-footer .zt-footer-icons svg path {
+	fill: #ffffff;
+	transition: fill 0.16s ease;
+}
+#zt-footer .zt-footer-icons a:hover svg path,
+#zt-footer .zt-footer-icons a:focus-visible svg path {
+	fill: var(--zt-gold);
+}
+#zt-footer .zt-footer-copy {
+	margin-top: 4.5rem;
+	font-size: 0.78rem;
+	color: rgba(255, 255, 255, 0.8);
+}
+#zt-footer .zt-footer-wordmark {
+	margin: 0.35rem 0 0;
+	padding: 0;
+	font-family: "DMSerifDisplay-Italic", sans-serif;
+	font-weight: 400;
+	font-style: normal;
+	font-size: clamp(2.75rem, 9.6vw, 8.5rem);
+	line-height: 1.12;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+	color: #ffffff;
+	text-transform: none;
+}
+@media screen and (max-width: 991.98px) {
+	#zt-footer {
+		padding: 2.5rem 2rem 1rem;
+	}
+	#zt-footer .zt-footer-top {
+		grid-template-columns: 1fr;
+		gap: 1.75rem;
+	}
+	#zt-footer .zt-footer-copy {
+		margin-top: 3.5rem;
+	}
+}
+@media screen and (max-width: 543.98px) {
+	#zt-footer {
+		margin: 3rem 0.75rem 0.75rem;
+		padding: 2rem 1.25rem 1rem;
+		border-radius: 1.1rem;
+	}
+	#zt-footer .zt-footer-main {
+		grid-template-columns: 1fr;
+		gap: 1.75rem;
+	}
+	#zt-footer .zt-footer-wordmark {
+		white-space: normal;
+		font-size: clamp(2.5rem, 13vw, 4rem);
+	}
+}
+
+/* Replaced footer content */
+.zt-footer-replaced {
+	display: none !important;
+}
