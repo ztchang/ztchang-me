@@ -22,7 +22,7 @@
 					'</div>' +
 				'</div>' +
 			'</div>' +
-			'<p class="zt-footer-copy">\u00A9 ' + new Date().getFullYear() + '</p>' +
+			'<p class="zt-footer-copy">\u00A9 2027</p>' +
 			'<p class="zt-footer-wordmark">Ting Chang Design</p>';
 	}
 
