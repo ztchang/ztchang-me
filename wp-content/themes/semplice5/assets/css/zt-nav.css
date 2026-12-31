@@ -1,0 +1,75 @@
+/* Scrolled nav: dark frosted floating bar. */
+header.semplice-navbar {
+	transition: padding 0.28s ease, height 0.28s ease;
+}
+
+header.semplice-navbar.zt-nav-scrolled {
+	background: transparent !important;
+	background-color: transparent !important;
+	height: auto;
+	padding: 12px 16px 0;
+}
+
+header.semplice-navbar.zt-nav-scrolled .container,
+header.semplice-navbar.zt-nav-scrolled .container-fluid {
+	width: 100%;
+	max-width: none;
+	height: 58px;
+	margin: 0;
+	background: rgba(17, 17, 17, 0.68);
+	-webkit-backdrop-filter: blur(24px) saturate(1.2);
+	backdrop-filter: blur(24px) saturate(1.2);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 16px;
+	box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+	transition: background-color 0.28s ease, border-radius 0.28s ease, box-shadow 0.28s ease;
+}
+
+header.semplice-navbar.zt-nav-scrolled .navbar-inner,
+header.semplice-navbar.zt-nav-scrolled .logo,
+header.semplice-navbar.zt-nav-scrolled nav,
+header.semplice-navbar.zt-nav-scrolled .hamburger {
+	height: 58px;
+}
+
+header.semplice-navbar.zt-nav-scrolled .navbar-inner .logo a,
+header.semplice-navbar.zt-nav-scrolled .navbar-inner nav ul li a,
+header.semplice-navbar.zt-nav-scrolled .navbar-inner nav ul li a span,
+header.semplice-navbar.zt-nav-scrolled .navbar-inner nav ul li a:hover span,
+header.semplice-navbar.zt-nav-scrolled .navbar-inner nav ul li.current-menu-item a span,
+header.semplice-navbar.zt-nav-scrolled .navbar-inner nav ul li.current_page_item a span {
+	color: #ffffff !important;
+}
+
+header.semplice-navbar.zt-nav-scrolled .navbar-inner .hamburger a.menu-icon span,
+header.semplice-navbar.zt-nav-scrolled .navbar-inner .hamburger a.menu-icon span::before,
+header.semplice-navbar.zt-nav-scrolled .navbar-inner .hamburger a.menu-icon span::after {
+	background-color: #ffffff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	header.semplice-navbar,
+	header.semplice-navbar.zt-nav-scrolled .container,
+	header.semplice-navbar.zt-nav-scrolled .container-fluid {
+		transition: none;
+	}
+}
+
+@media screen and (max-width: 767.98px) {
+	header.semplice-navbar.zt-nav-scrolled {
+		padding: 10px 12px 0;
+	}
+
+	header.semplice-navbar.zt-nav-scrolled .container,
+	header.semplice-navbar.zt-nav-scrolled .container-fluid {
+		height: 54px;
+		border-radius: 14px;
+	}
+
+	header.semplice-navbar.zt-nav-scrolled .navbar-inner,
+	header.semplice-navbar.zt-nav-scrolled .logo,
+	header.semplice-navbar.zt-nav-scrolled nav,
+	header.semplice-navbar.zt-nav-scrolled .hamburger {
+		height: 54px;
+	}
+}
