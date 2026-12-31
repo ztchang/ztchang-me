@@ -17,7 +17,7 @@
 						'<p class="zt-footer-connect-label">Let\'s Connect!</p>' +
 						'<ul class="zt-footer-icons">' +
 							'<li><a href="https://www.linkedin.com/in/jheehue/" target="_blank" rel="noopener" aria-label="LinkedIn">' + LINKEDIN + '</a></li>' +
-							'<li><a href="https://www.instagram.com//vyprsm/" target="_blank" rel="noopener" aria-label="Instagram">' + INSTAGRAM + '</a></li>' +
+							'<li><a href="https://www.instagram.com/z.tchang/" target="_blank" rel="noopener" aria-label="Instagram">' + INSTAGRAM + '</a></li>' +
 						'</ul>' +
 					'</div>' +
 				'</div>' +
