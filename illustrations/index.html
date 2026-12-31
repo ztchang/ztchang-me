@@ -83,6 +83,37 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	text-transform: none !important;
 }
 
+/* Illustration photos: rounded, scroll scale-in like play and visual design */
+#content-110 #section_ffa1229a8 .column,
+#content-110 #section_ffa1229a8 .content-wrapper {
+	overflow: visible;
+}
+#content-110 #section_ffa1229a8 .ce-image,
+#content-110 #section_ffa1229a8 .ce-image a,
+#content-110 #section_ffa1229a8 .ce-image img {
+	display: block;
+	width: 100%;
+	border-radius: 1.5rem;
+	overflow: hidden;
+}
+#content-110 #section_ffa1229a8 .zt-photo-enter {
+	opacity: 0;
+	transform: scale(1.5);
+	transform-origin: center center;
+	transition: opacity 0.18s ease, transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#content-110 #section_ffa1229a8 .zt-photo-enter.is-in {
+	opacity: 1;
+	transform: scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+	#content-110 #section_ffa1229a8 .zt-photo-enter {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
+
 			
 				@media screen and (min-width: 1170px) {
 					.container-fluid, .container, .admin-container {
@@ -1147,12 +1178,43 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 		  }
 	}
 
+    function revealIllustrationPhotos() {
+	      var items = document.querySelectorAll('#content-110 #section_ffa1229a8 .column-content[data-module="image"]');
+	      if (!items.length || items[0].classList.contains('zt-photo-enter')) return;
+	      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	      for (var i = 0; i < items.length; i++) {
+			      items[i].classList.add('zt-photo-enter');
+			      items[i].style.transitionDelay = reduce ? '0s' : ((i % 3) * 0.08) + 's';
+			      if (reduce) items[i].classList.add('is-in');
+		  }
+	      if (reduce || !('IntersectionObserver' in window)) {
+			      for (var j = 0; j < items.length; j++) items[j].classList.add('is-in');
+			      return;
+		  }
+	      function revealReached() {
+			      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+			      for (var n = 0; n < items.length; n++) {
+					        if (items[n].classList.contains('is-in')) continue;
+					        var box = items[n].getBoundingClientRect();
+					        if (box.top < window.innerHeight * 0.98 && box.bottom > 0) items[n].classList.add('is-in');
+					        else if (atBottom && box.top < window.innerHeight) items[n].classList.add('is-in');
+				  }
+		  }
+	      var io = new IntersectionObserver(function () {
+			      revealReached();
+		  }, { threshold: 0.01, rootMargin: '0px 0px -4% 0px' });
+	      for (var n = 0; n < items.length; n++) io.observe(items[n]);
+	      window.addEventListener('scroll', revealReached, { passive: true });
+	      revealReached();
+	}
+
     function run() {
 	      animateHeroKeywords();
 	      circlePlayground();
 	      sealCursor();
 	      initHeroMorph();
 	      killScrollBadge();
+	      revealIllustrationPhotos();
 	}
 
     if (document.readyState === 'loading') {
