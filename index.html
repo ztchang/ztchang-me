@@ -173,27 +173,29 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			/* Homepage keyword stagger */
 #content_lzns5m7o9.kw-ready .kw {
     display: inline-block;
-    opacity: 0;
-    transform: translateY(0.35em);
-    animation: zt-kw-in 0.7s cubic-bezier(.22,1,.36,1) forwards;
-}
-@keyframes zt-kw-in {
-  to { opacity: 1; transform: translateY(0); }
 }
 
-/* Homepage headline: word-by-word blur rise */
+/* Homepage headline and subheadline: word-by-word blur rise */
 #content_9unxbtx42 .is-content,
 #content_9unxbtx42 .is-content p,
-#content_9unxbtx42 .is-content p > span {
+#content_9unxbtx42 .is-content p > span,
+#content_lzns5m7o9 .is-content,
+#content_lzns5m7o9 .is-content p,
+#content_lzns5m7o9 .is-content p > span,
+#content_nsrj9t5ia .is-content,
+#content_nsrj9t5ia .is-content p,
+#content_nsrj9t5ia .is-content p > span {
     overflow: visible;
 }
-#content_9unxbtx42.kw-ready .zt-hero-word {
+#content_9unxbtx42.kw-ready .zt-hero-word,
+#content_lzns5m7o9.kw-ready .zt-hero-word,
+#content_nsrj9t5ia.kw-ready .zt-hero-word {
     display: inline-block;
     opacity: 0;
     filter: blur(18px);
     transform: translate3d(0, 0.3em, 0);
-    animation: zt-hero-word-in 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    animation-delay: calc(0.5s + var(--word, 0) * 105ms);
+    animation: zt-hero-word-in 1.27s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(0.33s + var(--word, 0) * 70ms);
     will-change: opacity, filter, transform;
 }
 @keyframes zt-hero-word-in {
@@ -215,12 +217,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #content_lzns5m7o9.kw-ready .kw {
-	      opacity: 1;
-	      transform: none;
-	      animation: none;
-  }
-    #content_9unxbtx42.kw-ready .zt-hero-word {
+    #content_9unxbtx42.kw-ready .zt-hero-word,
+    #content_lzns5m7o9.kw-ready .zt-hero-word,
+    #content_nsrj9t5ia.kw-ready .zt-hero-word {
 	      opacity: 1;
 	      filter: none;
 	      transform: none;
@@ -342,7 +341,8 @@ body.is-frontend a[data-event="scrollToContent"],
     text-align: left !important;
 }
 
-#content_nsrj9t5ia .kw.kw-serif {
+#content_nsrj9t5ia .kw.kw-serif,
+#content_nsrj9t5ia .kw.kw-serif .zt-hero-word {
     font-family: "DMSerifDisplay-Italic", sans-serif !important;
     font-weight: 400 !important;
     font-style: normal !important;
@@ -389,6 +389,21 @@ body.is-frontend a[data-event="scrollToContent"],
     border-radius: 50% 50% 48% 52% / 55% 48% 52% 45%;
     transform: rotate(-4deg);
     pointer-events: none;
+}
+#content_lzns5m7o9.kw-ready .kw.kw-circle::after {
+    opacity: 0;
+    animation: zt-circle-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(0.33s + var(--circle-word, 16) * 70ms);
+}
+@keyframes zt-circle-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #content_lzns5m7o9.kw-ready .kw.kw-circle::after {
+        opacity: 1;
+        animation: none;
+    }
 }
 
 @media (pointer: fine) {
@@ -483,7 +498,9 @@ body.is-frontend a[data-event="scrollToContent"],
 }
 
 /* Headline words stay readable after the blur-in settles */
-#content_9unxbtx42.kw-ready .zt-hero-word.is-settled {
+#content_9unxbtx42.kw-ready .zt-hero-word.is-settled,
+#content_lzns5m7o9.kw-ready .zt-hero-word.is-settled,
+#content_nsrj9t5ia.kw-ready .zt-hero-word.is-settled {
     opacity: 1;
     filter: none;
     transform: none;
@@ -491,7 +508,9 @@ body.is-frontend a[data-event="scrollToContent"],
     will-change: auto;
 }
 @media (prefers-reduced-motion: reduce) {
-    #content_9unxbtx42.kw-ready .zt-hero-word {
+    #content_9unxbtx42.kw-ready .zt-hero-word,
+    #content_lzns5m7o9.kw-ready .zt-hero-word,
+    #content_nsrj9t5ia.kw-ready .zt-hero-word {
 	      opacity: 1;
 	      filter: none;
 	      transform: none;
@@ -548,7 +567,7 @@ body.is-frontend a[data-event="scrollToContent"],
 				</div>
 			
 				<div id="content_9unxbtx42" class="column-content" data-module="text" >
-					<div class="is-content"><p style="text-align: left; font-size: 3.111rem; line-height: 3.111rem;" data-mce-style="text-align: left; font-size: 3.111rem; line-height: 3.111rem;" data-font-size-xl="3.111rem" data-line-height-xl="3.111rem" data-font-size-lg="2.444rem" data-line-height-lg="2.667rem" data-font-size-md="1.889rem" data-line-height-md="2.111rem" data-font-size-sm="1.556rem" data-line-height-sm="1.778rem" data-font-size-xs="1.611rem" data-line-height-xs="1.556rem"><span color="#ffffff" face="Trap-Bold, sans-serif" data-mce-style="color: #ffffff; font-family: Trap-Bold, sans-serif;" style="color: #ffffff; font-family: Trap-Bold, sans-serif;" class="font_2kv38vhif">Ting Chang is a visual and systems designer focused on conversational UI.</span></p></div>
+					<div class="is-content"><p style="text-align: left; font-size: 3.111rem; line-height: 3.111rem;" data-mce-style="text-align: left; font-size: 3.111rem; line-height: 3.111rem;" data-font-size-xl="3.111rem" data-line-height-xl="3.111rem" data-font-size-lg="2.444rem" data-line-height-lg="2.667rem" data-font-size-md="1.889rem" data-line-height-md="2.111rem" data-font-size-sm="1.556rem" data-line-height-sm="1.778rem" data-font-size-xs="1.611rem" data-line-height-xs="1.556rem"><span color="#ffffff" face="Trap-Bold, sans-serif" data-mce-style="color: #ffffff; font-family: Trap-Bold, sans-serif;" style="color: #ffffff; font-family: Trap-Bold, sans-serif;" class="font_2kv38vhif">Ting Chang is a visual and systems designer based in San Francisco.</span></p></div>
 				</div>
 			
 				<div id="content_lzns5m7o9" class="column-content" data-module="text" >
@@ -1568,12 +1587,12 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 	      return html.replace(phrase, '<span class="kw ' + cls + '">' + phrase + '</span>');
 	}
 
-    function splitHeroTitleWords(root) {
+    function splitHeroTitleWords(root, startIndex, keywords) {
 	      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
 	      var textNodes = [];
 	      while (walker.nextNode()) textNodes.push(walker.currentNode);
-	      var index = 0;
-	      var keywords = { visual: 1, and: 1, systems: 1, conversational: 1, ui: 1 };
+	      var index = startIndex || 0;
+	      keywords = keywords || {};
 	      for (var n = 0; n < textNodes.length; n++) {
 			      var node = textNodes[n];
 			      var parts = node.textContent.split(/(\s+)/);
@@ -1584,6 +1603,27 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 					        if (!part.trim()) {
 							          frag.appendChild(document.createTextNode(part));
 							          continue;
+						  }
+					        if (/^[^\w]+$/.test(part)) {
+							          var prevWord = frag.lastChild;
+							          if (!(prevWord && prevWord.classList && prevWord.classList.contains('zt-hero-word'))) {
+									          var sibling = node.previousSibling;
+									          prevWord = null;
+									          while (sibling && !prevWord) {
+											          if (sibling.nodeType === 1) {
+													          if (sibling.classList && sibling.classList.contains('zt-hero-word')) prevWord = sibling;
+													          else {
+															          var nested = sibling.querySelectorAll('.zt-hero-word');
+															          if (nested.length) prevWord = nested[nested.length - 1];
+														  }
+												  } else if (sibling.nodeType === 3 && sibling.textContent.trim()) break;
+											          sibling = sibling.previousSibling;
+										  }
+								  }
+							          if (prevWord) {
+									          prevWord.textContent += part;
+									          continue;
+								  }
 						  }
 					        var word = document.createElement('span');
 					        word.className = 'zt-hero-word';
@@ -1601,6 +1641,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 				  }
 			      node.parentNode.replaceChild(frag, node);
 		  }
+	      return index;
 	}
 
     function animateHeroKeywords() {
@@ -1618,9 +1659,9 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 			      titleHtml = titleHtml.replace('product UI designer', 'visual and systems designer');
 			      titleHtml = titleHtml.replace('UI designer', 'visual and systems designer');
 		  }
-	      titleHtml = titleHtml.replace('based in San Francisco.', 'focused on conversational UI.');
+	      titleHtml = titleHtml.replace('focused on conversational UI.', 'based in San Francisco.');
 	      title.innerHTML = titleHtml;
-	      splitHeroTitleWords(title);
+	      var nextWord = splitHeroTitleWords(title, 0, { visual: 1, and: 1, systems: 1 });
 
 	      if (subMod) {
 			      var sub = subMod.querySelector('.is-content');
@@ -1628,6 +1669,12 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 					        sub.innerHTML = wrapPhrase(sub.innerHTML, 'design systems', 'kw-white');
 					        sub.innerHTML = wrapPhrase(sub.innerHTML, 'conversational', 'kw-white kw-circle');
 					        sub.innerHTML = wrapPhrase(sub.innerHTML, 'mobile messaging', 'kw-white');
+					        nextWord = splitHeroTitleWords(sub, nextWord);
+					        var circle = sub.querySelector('.kw-circle');
+					        var circleWord = circle && circle.querySelector('.zt-hero-word');
+					        if (circle && circleWord) {
+							          circle.style.setProperty('--circle-word', circleWord.style.getPropertyValue('--word') || '16');
+						  }
 				  }
 		  }
 
@@ -1636,16 +1683,13 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 			      if (sub2) {
 					        sub2.innerHTML = wrapPhrase(sub2.innerHTML, 'Adobe', 'kw-serif');
 					        sub2.innerHTML = wrapPhrase(sub2.innerHTML, 'Snapchat', 'kw-serif');
+					        splitHeroTitleWords(sub2, nextWord);
 				  }
-		  }
-
-	      var kws = document.querySelectorAll('#content_lzns5m7o9 .kw');
-	      for (var i = 0; i < kws.length; i++) {
-			      kws[i].style.animationDelay = (0.12 + i * 0.16) + 's';
 		  }
 
 	      titleMod.classList.add('kw-ready');
 	      if (subMod) subMod.classList.add('kw-ready');
+	      if (sub2Mod) sub2Mod.classList.add('kw-ready');
 	      title.setAttribute('data-kw', '1');
 	}
 

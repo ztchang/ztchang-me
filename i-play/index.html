@@ -203,6 +203,92 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	}
 }
 
+/* Play cover buttons: one centered pair, stacked and matched when narrow */
+#content-70 #row_ugphix608 {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 0.85rem 1.25rem;
+	margin: 0;
+	padding: 0 1rem 12rem;
+	box-sizing: border-box;
+}
+#content-70 #row_ugphix608 .column,
+#content-70 #row_ugphix608 .content-wrapper {
+	display: block !important;
+	width: auto !important;
+	max-width: none !important;
+	flex: 0 0 auto !important;
+	float: none !important;
+	padding: 0 !important;
+}
+#content-70 #row_ugphix608 #column_k5shawmsm {
+	display: none !important;
+}
+#content-70 #content_wu6112mxb,
+#content-70 #content_sym2i3x8z {
+	padding: 0 !important;
+	margin: 0 !important;
+}
+#content-70 #row_ugphix608 .ce-button,
+#content-70 #row_ugphix608 .ce-button[data-align] {
+	text-align: center;
+}
+#content-70 #row_ugphix608 .ce-button .is-content {
+	display: inline-block;
+}
+#content-70 #row_ugphix608 .ce-button .is-content a {
+	white-space: nowrap;
+}
+@media screen and (min-width: 768px) {
+	#content-70 #row_ugphix608 {
+		padding-bottom: 19.111rem;
+	}
+}
+@media screen and (min-width: 768px) and (max-width: 1169.98px) {
+	#content-70 #row_ugphix608 {
+		padding-bottom: 16.667rem;
+	}
+}
+@media screen and (max-width: 767.98px) {
+	#content-70 #row_ugphix608 {
+		padding-bottom: 12.056rem;
+	}
+}
+@media screen and (max-width: 500px) and (min-width: 431px) {
+	#content-70 #row_ugphix608 {
+		gap: 0.75rem 0.75rem;
+		padding-left: 0.75rem;
+		padding-right: 0.75rem;
+	}
+	#content-70 #content_wu6112mxb .is-content a,
+	#content-70 #content_sym2i3x8z .is-content a {
+		padding-left: 1.05rem !important;
+		padding-right: 1.05rem !important;
+	}
+}
+@media screen and (max-width: 430px) {
+	#content-70 #row_ugphix608 {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-items: center;
+	}
+	#content-70 #row_ugphix608 .column,
+	#content-70 #row_ugphix608 .content-wrapper,
+	#content-70 #row_ugphix608 .column-content,
+	#content-70 #row_ugphix608 .ce-button,
+	#content-70 #row_ugphix608 .ce-button .is-content {
+		width: min(16.5rem, calc(100vw - 2.5rem)) !important;
+		max-width: min(16.5rem, calc(100vw - 2.5rem)) !important;
+	}
+	#content-70 #row_ugphix608 .ce-button .is-content a {
+		display: block;
+		text-align: center;
+		box-sizing: border-box;
+	}
+}
+
 			
 				@media screen and (min-width: 1170px) {
 					.container-fluid, .container, .admin-container {
@@ -291,16 +377,33 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 				color: #eabd77 !important;
 			}
 		
-			/* Homepage keyword stagger */
-#content_9unxbtx42.kw-ready .kw,
-#content_lzns5m7o9.kw-ready .kw {
+			/* Play headline: word-by-word blur rise */
+#content_9unxbtx42 .is-content,
+#content_9unxbtx42 .is-content p,
+#content_9unxbtx42 .is-content p > span,
+#content_9unxbtx42 .is-content span {
+    overflow: visible;
+}
+#content_9unxbtx42.kw-ready .zt-hero-word {
     display: inline-block;
     opacity: 0;
-    transform: translateY(0.35em);
-    animation: zt-kw-in 0.7s cubic-bezier(.22,1,.36,1) forwards;
+    filter: blur(18px);
+    transform: translate3d(0, 0.3em, 0);
+    animation: zt-hero-word-in 1.27s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(0.33s + var(--word, 0) * 70ms);
+    will-change: opacity, filter, transform;
 }
-@keyframes zt-kw-in {
-  to { opacity: 1; transform: translateY(0); }
+@keyframes zt-hero-word-in {
+  0% { opacity: 0; filter: blur(18px); transform: translate3d(0, 0.3em, 0); }
+  45% { opacity: 0.75; }
+  100% { opacity: 1; filter: blur(0); transform: none; }
+}
+#content_9unxbtx42.kw-ready .zt-hero-word.is-settled {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: none;
+    will-change: auto;
 }
 
 .kw-white {
@@ -316,9 +419,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #content_9unxbtx42.kw-ready .kw,
-    #content_lzns5m7o9.kw-ready .kw {
+    #content_9unxbtx42.kw-ready .zt-hero-word {
 	      opacity: 1;
+	      filter: none;
 	      transform: none;
 	      animation: none;
   }
@@ -576,7 +679,7 @@ body.is-frontend a[data-event="scrollToContent"],
 						
 				<div id="content_wu6112mxb" class="column-content" data-module="button" >
 					
-				<div class="ce-button" data-align="right">
+				<div class="ce-button" data-align="center">
 					<div class="is-content" data-width="auto">
 						<a  data-font="font_n8pcd0dqr" href="../3d-design/" target="_self">3d design work</a>
 					</div>
@@ -590,7 +693,7 @@ body.is-frontend a[data-event="scrollToContent"],
 						
 				<div id="content_sym2i3x8z" class="column-content" data-module="button" >
 					
-				<div class="ce-button" data-align="left">
+				<div class="ce-button" data-align="center">
 					<div class="is-content" data-width="auto">
 						<a  data-font="font_hn26m1ha3" href="../illustrations/" target="_self">illustration work</a>
 					</div>
@@ -932,49 +1035,64 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 	      return html.replace(phrase, '<span class="kw ' + cls + '">' + phrase + '</span>');
 	}
 
+    function splitHeroTitleWords(root) {
+	      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+	      var textNodes = [];
+	      while (walker.nextNode()) textNodes.push(walker.currentNode);
+	      var index = 0;
+	      for (var n = 0; n < textNodes.length; n++) {
+			      var node = textNodes[n];
+			      var parts = node.textContent.split(/(\s+)/);
+			      var frag = document.createDocumentFragment();
+			      for (var p = 0; p < parts.length; p++) {
+					        var part = parts[p];
+					        if (!part) continue;
+					        if (!part.trim()) {
+							          frag.appendChild(document.createTextNode(part));
+							          continue;
+						  }
+					        if (/^[^\w]+$/.test(part)) {
+							          var prevWord = frag.lastChild;
+							          if (!(prevWord && prevWord.classList && prevWord.classList.contains('zt-hero-word'))) {
+									          var sibling = node.previousSibling;
+									          prevWord = null;
+									          while (sibling && !prevWord) {
+											          if (sibling.nodeType === 1) {
+													          if (sibling.classList && sibling.classList.contains('zt-hero-word')) prevWord = sibling;
+													          else {
+															          var nested = sibling.querySelectorAll('.zt-hero-word');
+															          if (nested.length) prevWord = nested[nested.length - 1];
+														  }
+												  } else if (sibling.nodeType === 3 && sibling.textContent.trim()) break;
+											          sibling = sibling.previousSibling;
+										  }
+								  }
+							          if (prevWord) {
+									          prevWord.textContent += part;
+									          continue;
+								  }
+						  }
+					        var word = document.createElement('span');
+					        word.className = 'zt-hero-word';
+					        word.style.setProperty('--word', String(index++));
+					        word.textContent = part;
+					        word.addEventListener('animationend', function (ev) {
+							          if (ev.target !== ev.currentTarget) return;
+							          ev.currentTarget.classList.add('is-settled');
+						  });
+					        frag.appendChild(word);
+				  }
+			      node.parentNode.replaceChild(frag, node);
+		  }
+	}
+
     function animateHeroKeywords() {
 	      var titleMod = document.getElementById('content_9unxbtx42');
-	      var subMod = document.getElementById('content_lzns5m7o9');
-	      var sub2Mod = document.getElementById('content_nsrj9t5ia');
 	      if (!titleMod) return;
 	      var title = titleMod.querySelector('.is-content');
 	      if (!title || title.getAttribute('data-kw') === '1') return;
-
-	      var titleHtml = title.innerHTML;
-	      if (titleHtml.indexOf('visual and systems designer') === -1) {
-			      titleHtml = titleHtml.replace('visual product designer', 'visual and systems designer');
-			      titleHtml = titleHtml.replace('visual interface designer', 'visual and systems designer');
-			      titleHtml = titleHtml.replace('product UI designer', 'visual and systems designer');
-			      titleHtml = titleHtml.replace('UI designer', 'visual and systems designer');
-		  }
-	      titleHtml = titleHtml.replace('based in San Francisco.', 'focused on conversational UI.');
-	      titleHtml = wrapPhrase(titleHtml, 'visual and systems', 'kw-white');
-	      titleHtml = wrapPhrase(titleHtml, 'conversational UI.', 'kw-white');
-	      title.innerHTML = titleHtml;
-
-	      if (subMod) {
-			      var sub = subMod.querySelector('.is-content');
-			      if (sub) {
-					        sub.innerHTML = wrapPhrase(sub.innerHTML, 'conversational', 'kw-white kw-circle');
-					        sub.innerHTML = wrapPhrase(sub.innerHTML, 'mobile messaging', 'kw-white');
-				  }
-		  }
-
-	      if (sub2Mod) {
-			      var sub2 = sub2Mod.querySelector('.is-content');
-			      if (sub2) {
-					        sub2.innerHTML = wrapPhrase(sub2.innerHTML, 'Adobe', 'kw-serif');
-					        sub2.innerHTML = wrapPhrase(sub2.innerHTML, 'Snapchat', 'kw-serif');
-				  }
-		  }
-
-	      var kws = document.querySelectorAll('#content_9unxbtx42 .kw, #content_lzns5m7o9 .kw');
-	      for (var i = 0; i < kws.length; i++) {
-			      kws[i].style.animationDelay = (0.12 + i * 0.16) + 's';
-		  }
-
+	      splitHeroTitleWords(title);
 	      titleMod.classList.add('kw-ready');
-	      if (subMod) subMod.classList.add('kw-ready');
 	      title.setAttribute('data-kw', '1');
 	}
 
@@ -982,9 +1100,12 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 	      var spans = document.querySelectorAll('.is-content span');
 	      for (var i = 0; i < spans.length; i++) {
 			      var t = (spans[i].textContent || '').replace(/\s+/g, ' ').trim();
-			      if (t === 'playground') {
+			      if (t === 'playground' && !spans[i].querySelector('span')) {
 					        spans[i].classList.add('kw', 'kw-circle');
 					        spans[i].style.setProperty('text-decoration', 'none', 'important');
+					        if (spans[i].parentNode && spans[i].parentNode.style) {
+							          spans[i].parentNode.style.setProperty('text-decoration', 'none', 'important');
+						  }
 				  }
 		  }
 	}
