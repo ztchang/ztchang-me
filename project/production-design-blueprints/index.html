@@ -1274,7 +1274,7 @@ var semplice = {"default_api_url":"../../wp-json","semplice_api_url":"../../wp-j
   function sitePrefix() {
     var host = location.hostname || "";
     var segs = (location.pathname || "/").split("/").filter(Boolean);
-    var known = {"about-me":1,"i-play":1,"visual-design":1,"illustrations":1,"hello-world":1,"footer":1,"project":1,"wp-content":1,"wp-includes":1,"index.html":1};
+    var known = {"about-me":1,"i-play":1,"visual-design":1,"illustrations":1,"3d-design":1,"hello-world":1,"footer":1,"project":1,"wp-content":1,"wp-includes":1,"index.html":1};
     if ((/\.github\.io$/i.test(host) || /\.pages\.dev$/i.test(host)) && segs.length && !known[segs[0]]) {
       return "/" + segs[0];
     }
@@ -1347,13 +1347,14 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 	      if (!title || title.getAttribute('data-kw') === '1') return;
 
 	      var titleHtml = title.innerHTML;
-	      if (titleHtml.indexOf('visual product designer') === -1) {
-			      titleHtml = titleHtml.replace('visual interface designer', 'visual product designer');
-			      titleHtml = titleHtml.replace('product UI designer', 'visual product designer');
-			      titleHtml = titleHtml.replace('UI designer', 'visual product designer');
+	      if (titleHtml.indexOf('visual and systems designer') === -1) {
+			      titleHtml = titleHtml.replace('visual product designer', 'visual and systems designer');
+			      titleHtml = titleHtml.replace('visual interface designer', 'visual and systems designer');
+			      titleHtml = titleHtml.replace('product UI designer', 'visual and systems designer');
+			      titleHtml = titleHtml.replace('UI designer', 'visual and systems designer');
 		  }
-	      titleHtml = wrapPhrase(titleHtml, 'visual product', 'kw-white');
-	      titleHtml = wrapPhrase(titleHtml, 'San Francisco', 'kw-white');
+	      titleHtml = wrapPhrase(titleHtml, 'visual and systems', 'kw-white');
+	      titleHtml = wrapPhrase(titleHtml, 'San Francisco.', 'kw-white');
 	      title.innerHTML = titleHtml;
 
 	      if (subMod) {
