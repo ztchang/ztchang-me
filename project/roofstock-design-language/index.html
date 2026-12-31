@@ -1893,11 +1893,12 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 	      if (!title || title.getAttribute('data-kw') === '1') return;
 
 	      var titleHtml = title.innerHTML;
-	      if (titleHtml.indexOf('visual interface designer') === -1) {
-			      titleHtml = titleHtml.replace('product UI designer', 'visual interface designer');
-			      titleHtml = titleHtml.replace('UI designer', 'visual interface designer');
+	      if (titleHtml.indexOf('visual product designer') === -1) {
+			      titleHtml = titleHtml.replace('visual interface designer', 'visual product designer');
+			      titleHtml = titleHtml.replace('product UI designer', 'visual product designer');
+			      titleHtml = titleHtml.replace('UI designer', 'visual product designer');
 		  }
-	      titleHtml = wrapPhrase(titleHtml, 'visual interface', 'kw-white');
+	      titleHtml = wrapPhrase(titleHtml, 'visual product', 'kw-white');
 	      titleHtml = wrapPhrase(titleHtml, 'San Francisco', 'kw-white');
 	      title.innerHTML = titleHtml;
 

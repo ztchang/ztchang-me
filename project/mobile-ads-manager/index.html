@@ -1115,7 +1115,7 @@ body.is-frontend a[data-event="scrollToContent"],
 				</div>
 			
 				<div id="content_8b14bce8c" class="column-content" data-module="text" >
-					<div class="is-content"><p style="font-size: 0.889rem; line-height: 1.222rem;" data-mce-style="font-size: 0.889rem; line-height: 1.222rem;" data-font-size-xl="0.889rem" data-line-height-xl="1.222rem"><span style="color: rgb(255, 255, 255);" data-mce-style="color: rgb(255, 255, 255);" class="font_2420dfuwt">In addition to creating a journey map, we conducted UX audits on non-mobile-friendly areas in Manage Ads desktop view. There are three areas: date picker, metric chart, and the data table.</span></p></div>
+					<div class="is-content"><p style="font-size: 0.889rem; line-height: 1.222rem;" data-mce-style="font-size: 0.889rem; line-height: 1.222rem;" data-font-size-xl="0.889rem" data-line-height-xl="1.222rem"><span style="color: rgb(255, 255, 255);" data-mce-style="color: rgb(255, 255, 255);" class="font_2420dfuwt">In addition to creating a journey map, we conducted UX audits on non-mobile-friendly areas in Manage Ads desktop view. There are three areas: date picker, dropdown, and the data table.</span></p></div>
 				</div>
 			
 					</div>
@@ -2059,11 +2059,12 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 	      if (!title || title.getAttribute('data-kw') === '1') return;
 
 	      var titleHtml = title.innerHTML;
-	      if (titleHtml.indexOf('visual interface designer') === -1) {
-			      titleHtml = titleHtml.replace('product UI designer', 'visual interface designer');
-			      titleHtml = titleHtml.replace('UI designer', 'visual interface designer');
+	      if (titleHtml.indexOf('visual product designer') === -1) {
+			      titleHtml = titleHtml.replace('visual interface designer', 'visual product designer');
+			      titleHtml = titleHtml.replace('product UI designer', 'visual product designer');
+			      titleHtml = titleHtml.replace('UI designer', 'visual product designer');
 		  }
-	      titleHtml = wrapPhrase(titleHtml, 'visual interface', 'kw-white');
+	      titleHtml = wrapPhrase(titleHtml, 'visual product', 'kw-white');
 	      titleHtml = wrapPhrase(titleHtml, 'San Francisco', 'kw-white');
 	      title.innerHTML = titleHtml;
 

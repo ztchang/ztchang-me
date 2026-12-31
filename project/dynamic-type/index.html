@@ -1373,7 +1373,7 @@ body.is-frontend a[data-event="scrollToContent"],
 					<div class="content-wrapper">
 						
 				<div id="content_6acmqidqx" class="column-content" data-module="image" >
-					<div class="ce-image" data-align="left"><a href="https://www.youtube.com/shorts/zpZJrHyyjM4" target="_blank"><img class="is-content"  src="../../wp-content/uploads/2023/03/Screen-Shot-2022-12-30-at-7.55.png" width="837" height="1764" alt="SIG Controls catalog" caption="" data-width="original" data-scaling="no"></a></div>
+					<div class="ce-image" data-align="left"><a href="https://www.youtube.com/shorts/zpZJrHyyjM4" target="_blank"><img class="is-content"  src="../../wp-content/uploads/2023/03/SIG-Dynamic-Type-playground.png" width="1080" height="2280" alt="SIG Dynamic Type playground" caption="" data-width="original" data-scaling="no"></a></div>
 				</div>
 			
 					</div>
@@ -1783,11 +1783,12 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 	      if (!title || title.getAttribute('data-kw') === '1') return;
 
 	      var titleHtml = title.innerHTML;
-	      if (titleHtml.indexOf('visual interface designer') === -1) {
-			      titleHtml = titleHtml.replace('product UI designer', 'visual interface designer');
-			      titleHtml = titleHtml.replace('UI designer', 'visual interface designer');
+	      if (titleHtml.indexOf('visual product designer') === -1) {
+			      titleHtml = titleHtml.replace('visual interface designer', 'visual product designer');
+			      titleHtml = titleHtml.replace('product UI designer', 'visual product designer');
+			      titleHtml = titleHtml.replace('UI designer', 'visual product designer');
 		  }
-	      titleHtml = wrapPhrase(titleHtml, 'visual interface', 'kw-white');
+	      titleHtml = wrapPhrase(titleHtml, 'visual product', 'kw-white');
 	      titleHtml = wrapPhrase(titleHtml, 'San Francisco', 'kw-white');
 	      title.innerHTML = titleHtml;
 
