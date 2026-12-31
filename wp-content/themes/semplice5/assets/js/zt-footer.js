@@ -5,6 +5,7 @@
 
 	function markup() {
 		return '' +
+			'<canvas class="zt-footer-morph" aria-hidden="true"></canvas>' +
 			'<div class="zt-footer-top">' +
 				'<h2 class="zt-footer-heading">Contact</h2>' +
 				'<div class="zt-footer-main">' +
@@ -62,12 +63,192 @@
 			footer = document.createElement('footer');
 			footer.id = 'zt-footer';
 		}
-		footer.innerHTML = markup();
+		if (!footer.querySelector('.zt-footer-morph')) footer.innerHTML = markup();
 		// Semplice positions the page containers absolutely, so the footer goes
 		// at the end of the active page's content flow.
 		var active = holder.querySelector('.content-container.active-content');
 		var host = (active && (active.querySelector('.transition-wrap') || active)) || holder;
 		if (host.lastElementChild !== footer) host.appendChild(footer);
+		initMorph(footer);
+	}
+
+	function initMorph(footer) {
+		var canvas = footer.querySelector('.zt-footer-morph');
+		if (!canvas || canvas.getAttribute('data-ready') === '1') return;
+		canvas.setAttribute('data-ready', '1');
+
+		var gl = canvas.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false })
+			|| canvas.getContext('experimental-webgl', { alpha: false, antialias: false });
+		var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var start = performance.now();
+
+		function makeTextureCanvas() {
+			var tex = document.createElement('canvas');
+			tex.width = 1600;
+			tex.height = 900;
+			var ctx = tex.getContext('2d');
+			ctx.fillStyle = '#111111';
+			ctx.fillRect(0, 0, tex.width, tex.height);
+			function blob(x, y, rx, ry, stops) {
+				ctx.save();
+				ctx.translate(x, y);
+				ctx.scale(rx, ry);
+				var g = ctx.createRadialGradient(0, 0, 0.02, 0, 0, 1);
+				for (var i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
+				ctx.fillStyle = g;
+				ctx.beginPath();
+				ctx.arc(0, 0, 1, 0, Math.PI * 2);
+				ctx.fill();
+				ctx.restore();
+			}
+			ctx.globalCompositeOperation = 'lighter';
+			blob(-20, 480, 520, 460, [
+				[0, 'rgba(234, 189, 119, 1)'],
+				[0.16, 'rgba(210, 154, 78, 0.92)'],
+				[0.38, 'rgba(120, 78, 28, 0.5)'],
+				[0.68, 'rgba(36, 24, 10, 0.14)'],
+				[1, 'rgba(0,0,0,0)']
+			]);
+			blob(800, 460, 620, 520, [
+				[0, 'rgba(220, 109, 105, 1)'],
+				[0.22, 'rgba(186, 82, 80, 0.95)'],
+				[0.48, 'rgba(112, 42, 44, 0.55)'],
+				[0.76, 'rgba(36, 14, 16, 0.16)'],
+				[1, 'rgba(0,0,0,0)']
+			]);
+			blob(1620, 450, 480, 480, [
+				[0, 'rgba(122, 155, 184, 1)'],
+				[0.24, 'rgba(90, 128, 168, 0.86)'],
+				[0.54, 'rgba(36, 58, 96, 0.36)'],
+				[1, 'rgba(0,0,0,0)']
+			]);
+			var img = ctx.getImageData(0, 0, tex.width, tex.height);
+			var d = img.data;
+			for (var p = 0; p < d.length; p += 4) {
+				var lum = (d[p] + d[p + 1] + d[p + 2]) / 3;
+				if (lum < 14) continue;
+				var n = (Math.random() - 0.5) * (34 + lum * 0.12);
+				d[p] = Math.max(0, Math.min(255, d[p] + n));
+				d[p + 1] = Math.max(0, Math.min(255, d[p + 1] + n));
+				d[p + 2] = Math.max(0, Math.min(255, d[p + 2] + n));
+			}
+			ctx.putImageData(img, 0, 0);
+			return tex;
+		}
+
+		function resize() {
+			var rect = footer.getBoundingClientRect();
+			var dpr = Math.min(window.devicePixelRatio || 1, 2);
+			canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+			canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+			canvas.style.width = rect.width + 'px';
+			canvas.style.height = rect.height + 'px';
+			if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+		}
+
+		if (!gl) {
+			var ctx2 = canvas.getContext('2d');
+			var tex2 = makeTextureCanvas();
+			function frame2d(now) {
+				if (!canvas.isConnected) return;
+				var t = reduce ? 0 : (now - start) / 1000;
+				var w = canvas.width, h = canvas.height;
+				ctx2.fillStyle = '#111111';
+				ctx2.fillRect(0, 0, w, h);
+				var dx = Math.sin(t * 0.22) * 28;
+				var dy = Math.cos(t * 0.17) * 18;
+				ctx2.drawImage(tex2, dx - 36, dy - 28, w + 72, h + 56);
+				footer.classList.add('has-morph');
+				if (!reduce) requestAnimationFrame(frame2d);
+			}
+			resize();
+			window.addEventListener('resize', function () { resize(); if (reduce) frame2d(performance.now()); });
+			frame2d(performance.now());
+			return;
+		}
+
+		var vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}';
+		var fs = [
+			'precision highp float;',
+			'varying vec2 v;',
+			'uniform sampler2D uTex;',
+			'uniform float uTime;',
+			'uniform vec2 uRes;',
+			'vec2 hash(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.0+2.0*fract(sin(p)*43758.5453123);}',
+			'float noise(vec2 p){const float K1=0.366025404;const float K2=0.211324865;vec2 i=floor(p+(p.x+p.y)*K1);vec2 a=p-i+(i.x+i.y)*K2;vec2 o=step(a.yx,a.xy);vec2 b=a-o+K2;vec2 c=a-1.0+2.0*K2;vec3 h=max(0.5-vec3(dot(a,a),dot(b,b),dot(c,c)),0.0);vec3 n=h*h*h*h*vec3(dot(a,hash(i)),dot(b,hash(i+o)),dot(c,hash(i+1.0)));return dot(n,vec3(70.0));}',
+			'void main(){',
+			'vec2 uv=v;',
+			'float yRatio=uRes.y/uRes.x;float xRatio=uRes.x/uRes.y;float scalex=1.0;float scaley=1.0;',
+			'if(yRatio>1.0) scalex=xRatio; else scaley=yRatio;',
+			'float zOffset=uTime*0.07+40.0;',
+			'vec2 scalar=1.7*vec2(scalex,scaley);',
+			'vec2 rvec=vec2(uv.x,zOffset+uv.y)*scalar;',
+			'vec2 gvec=vec2(-zOffset*0.82+uv.x,uv.y)*scalar;',
+			'vec2 bvec=vec2(zOffset*0.74+uv.x,8.0+uv.y)*scalar;',
+			'vec3 coln=vec3(noise(rvec),noise(gvec),noise(bvec))*0.5;',
+			'float mixer=coln.b*0.5+0.5;coln=mix(coln.rbb,coln.bgb,mixer);',
+			'vec2 warped=uv;',
+			'warped.x+=coln.r*0.22+sin(uTime*0.21)*0.035;',
+			'warped.y+=coln.g*0.18+cos(uTime*0.16)*0.028;',
+			'warped=clamp(warped,0.001,0.999);',
+			'vec3 col=texture2D(uTex,warped).rgb;',
+			'float grain=noise(uv*uRes*0.55+uTime*18.0);',
+			'float film=noise(coln.rg*0.12+uTime*0.35);',
+			'col*=clamp(grain*0.22+film*0.16+0.92,0.72,1.16);',
+			'gl_FragColor=vec4(col,1.0);',
+			'}'
+		].join('\n');
+
+		function compile(type, src) {
+			var s = gl.createShader(type);
+			gl.shaderSource(s, src);
+			gl.compileShader(s);
+			return s;
+		}
+		var prog = gl.createProgram();
+		gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+		gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+		gl.linkProgram(prog);
+		if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+			canvas.removeAttribute('data-ready');
+			return;
+		}
+		gl.useProgram(prog);
+		var buf = gl.createBuffer();
+		gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+		gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+		var loc = gl.getAttribLocation(prog, 'p');
+		gl.enableVertexAttribArray(loc);
+		gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+		var texCanvas = makeTextureCanvas();
+		var tex = gl.createTexture();
+		gl.bindTexture(gl.TEXTURE_2D, tex);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+		gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+		gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texCanvas);
+
+		var uTime = gl.getUniformLocation(prog, 'uTime');
+		var uRes = gl.getUniformLocation(prog, 'uRes');
+		function frame(now) {
+			if (!canvas.isConnected) return;
+			var t = reduce ? 0 : (now - start) / 1000;
+			gl.uniform1f(uTime, t);
+			gl.uniform2f(uRes, canvas.width, canvas.height);
+			gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+			footer.classList.add('has-morph');
+			if (!reduce) requestAnimationFrame(frame);
+		}
+
+		resize();
+		window.addEventListener('resize', function () {
+			resize();
+			if (reduce) frame(performance.now());
+		});
+		frame(performance.now());
 	}
 
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
